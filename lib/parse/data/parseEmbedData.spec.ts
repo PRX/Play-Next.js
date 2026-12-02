@@ -180,6 +180,13 @@ describe('lib/parse/data', () => {
       mockConfig.mediaType = 'video/mp4';
       result = parseEmbedData(mockConfig);
       expect(result.media.sources[0].type).toBe(mockConfig.mediaType);
+
+      mockConfig.audioUrl = 'http://foo.com/foo.mp3';
+      mockConfig.mediaType = 'audio';
+      result = parseEmbedData(mockConfig);
+      expect(result.media.sources[0].type).toBe('audio/mpeg');
+      expect(result.media.hasAudioSourceAt).toBe(0);
+      expect(result.media.hasVideoSourceAt).toBe(false);
     });
 
     test('should use first item as audio data', () => {
