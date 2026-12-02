@@ -112,7 +112,8 @@ const parseEmbedData = (config: IEmbedConfig, rssData?: IRss): IEmbedData => {
         const fn = u.pathname.split('/').pop();
         const ext = fn.split('.').pop() || 'mp3';
         const type =
-          mt ||
+          // Media type can be just `audio`, which is not a valid source type.
+          (mt?.includes('/') && mt) ||
           (['mp3'].includes(ext) && 'audio/mpeg') ||
           (['oga'].includes(ext) && 'audio/ogg') ||
           (['m4a'].includes(ext) && 'audio/mp4') ||
@@ -124,8 +125,8 @@ const parseEmbedData = (config: IEmbedConfig, rssData?: IRss): IEmbedData => {
           (['m3u8'].includes(ext) && 'application/x-mpegURL') ||
           (['mp4', 'webm'].includes(ext) && `video/${ext}`) ||
           'audio/mpeg';
-        const hasAudioSourceAt = isAudioMimeType(type) && 0;
-        const hasVideoSourceAt = isVideoMimeType(type) && 0;
+        const hasAudioSourceAt = isAudioMimeType(mt || type) && 0;
+        const hasVideoSourceAt = isVideoMimeType(mt || type) && 0;
         return {
           sources: [{ type, url: generateAudioUrl(cau), length: 0 }],
           hasAudioSourceAt,
