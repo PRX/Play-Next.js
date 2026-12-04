@@ -20,13 +20,14 @@ const parseMediaData = ({
   const enclosureSource: IMediaSource = enclosure && {
     type: enclosure.type,
     url: generateAudioUrl(enclosure.url),
-    length: enclosure.length
+    // Feeds can omit length, and `undefined` can't be serialized as page props.
+    ...(enclosure.length != null && { length: enclosure.length })
   };
   const alternateEnclosures: IMediaSource[] =
     podcast?.alternateEnclosure?.map((ae) => ({
       type: ae.type,
       url: generateAudioUrl(ae.sources[0].uri),
-      length: ae.length
+      ...(ae.length != null && { length: ae.length })
     })) || [];
   const sources: IMediaSource[] = [
     ...alternateEnclosures,
