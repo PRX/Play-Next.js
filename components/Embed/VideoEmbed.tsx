@@ -73,8 +73,8 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
   const isPreview = mode === 'preview';
   const { imageUrl, hasAudioSourceAt, hasVideoSourceAt } = media || {};
   const useAudio = isAudioMimeType(mediaType);
-  const hasAudioSource = !!media && hasAudioSourceAt !== false;
-  const hasVideoSource = !!media && hasVideoSourceAt !== false;
+  const hasAudioSource = hasAudioSourceAt != null && hasAudioSourceAt !== false;
+  const hasVideoSource = hasVideoSourceAt != null && hasVideoSourceAt !== false;
   const hasMediaTypeSource = useAudio ? hasAudioSource : hasVideoSource;
   const [state, dispatch] = useReducer(embedStateReducer, embedInitialState);
   const {
