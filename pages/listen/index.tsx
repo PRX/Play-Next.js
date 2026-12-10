@@ -16,17 +16,14 @@ import { IPageError } from '@interfaces/error';
 import ReqError from '@lib/error/ReqError';
 
 const ListenPage = ({ data, config, error }: IListenPageProps) => {
-  const { episodeGuid } = config;
   const { episodes } = data;
-  const episodeIndex =
-    episodeGuid && episodes?.findIndex(({ guid }) => guid === episodeGuid);
 
   if (error) {
     return <Error statusCode={error.statusCode} title={error.message} />;
   }
 
   return (
-    <Player audio={episodes} startIndex={episodeIndex}>
+    <Player media={episodes}>
       <Listen data={data} config={config} />
     </Player>
   );
@@ -60,6 +57,21 @@ export const getServerSideProps: GetServerSideProps<IPageProps> = async ({
         // ...otherwise throw the caught error so we can get 5XX alarms for anything else.
         throw new ReqError(e, req);
     }
+  }
+
+  if (config.pagination) {
+    // Ensure pageIndex does not exceed max index based on config showPlaylist and number of rss items.
+    const playlistItemsCount =
+      !config.showPlaylist || config.showPlaylist === 'all'
+        ? rssData?.items.length
+        : config.showPlaylist;
+    const maxIndex =
+      Math.ceil(playlistItemsCount / config.pagination.pageSize) - 1;
+
+    config.pagination.pageIndex = Math.min(
+      config.pagination.pageIndex,
+      maxIndex
+    );
   }
 
   // 3. Parse config and RSS data into embed

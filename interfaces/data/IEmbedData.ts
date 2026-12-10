@@ -2,7 +2,7 @@
  * Defines Embed data interfaces and types.
  */
 
-import type { IAudioData } from './IAudioData';
+import type { IMediaData } from './IMediaData';
 import { IRssPodcastFollowLink } from './IRssPodcast';
 
 /**
@@ -10,19 +10,24 @@ import { IRssPodcastFollowLink } from './IRssPodcast';
  */
 export interface IEmbedData {
   /**
-   * Mode the player will be initialized with.
+   * Media data player will be initialized with.
    */
-  mode?: 'default' | 'preview';
-
-  /**
-   * Audio data player will be initialized with.
-   */
-  audio: IAudioData;
+  media: IMediaData;
 
   /**
    * Collection of audio data to be shown in playlist.
    */
-  playlist?: IAudioData[];
+  playlist?: IMediaData[];
+
+  /**
+   * Total number of episodes in playlist.
+   */
+  totalEpisodesCount: number;
+
+  /**
+   * Duration of all episodes in playlist.
+   */
+  totalDuration: number;
 
   /**
    * URL of image to use in the background of the player.

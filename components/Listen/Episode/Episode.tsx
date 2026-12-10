@@ -48,12 +48,12 @@ const Episode = ({ data, onClose }: IEpisodeProps) => {
     playTrack,
     pause
   } = useContext(PlayerContext);
-  const { tracks, currentTrackIndex, playing } = state;
+  const { tracks, currentTrack, playing } = state;
   const {
     guid,
     title,
-    url,
-    fileSize,
+    sources,
+    hasAudioSourceAt,
     imageUrl,
     duration,
     explicit,
@@ -69,7 +69,10 @@ const Episode = ({ data, onClose }: IEpisodeProps) => {
   const [transcript, setTranscript] = useState<
     SpeakerSegmentsBlock[] | null | false
   >(null);
-  const isCurrentTrack = index === currentTrackIndex;
+  const isCurrentTrack = guid === currentTrack?.guid;
+  const hasAudioSource = hasAudioSourceAt !== false;
+  const audioSource = sources && hasAudioSource && sources[hasAudioSourceAt];
+  const { url, length } = audioSource || {};
   const hasTranscripts = !!transcripts?.length;
   const transcriptLoading = hasTranscripts && transcript === null;
   const showTranscript = hasTranscripts && transcript !== false;
@@ -91,7 +94,9 @@ const Episode = ({ data, onClose }: IEpisodeProps) => {
   const episodesDurationSums = sumDurationParts([episodesDurationsInt]);
   const episodesDurationString = formatDurationParts(episodesDurationSums);
   const [shareShown, setShareShown] = useState(false);
-  const downloadTitle = `Download Episode (${filesize(fileSize || 0)})`;
+  const downloadTitle = `Download Episode${
+    length ? ` (${filesize(length)})` : ''
+  }`;
 
   const handlePlayButtonClick = useCallback(() => {
     playTrack(index);

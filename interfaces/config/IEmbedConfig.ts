@@ -3,6 +3,7 @@
  */
 
 import { ParsedUrlQuery } from 'querystring';
+import { Pagination } from '@interfaces/buf/pagination_pb';
 
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // !! If these change ALL EXISTING EMBEDS WILL BREAK !!
@@ -75,6 +76,11 @@ export interface IEmbedParams extends ParsedUrlQuery {
   sp?: string | string[];
 
   /**
+   * Encoded pagination options string.
+   */
+  pg?: string | string[];
+
+  /**
    * Use to filter playlist items by episode season. Requires `sp` and `uf`
    * values be provided.
    */
@@ -100,6 +106,16 @@ export interface IEmbedParams extends ParsedUrlQuery {
    * Choose color theme.
    */
   th?: string | string[];
+
+  /**
+   * Media type the embed should play and dictates the embed player layout.
+   * Can be a mime type or simple "audio" or "video". Defaults to "audio".
+   *
+   * Should be a mime type when `ua` param is set. Media type of `ua` will
+   * try to use the url filename extension when `mt` param is not set,
+   * otherwise, "audio/mpeg" will me assumed.
+   */
+  mt?: string | string[];
 
   /**
    * DEPRECATED
@@ -145,11 +161,13 @@ export interface IEmbedConfig {
   subscribeTarget?: string;
   ctaTarget?: string;
   showPlaylist?: number | 'all';
+  pagination?: Pagination;
   playlistSeason?: number;
   playlistCategory?: string;
   showCoverArt?: boolean;
   accentColor?: string[];
   theme?: 'light' | 'dark' | 'auto';
+  mediaType?: string;
   maxWidth?: number;
 }
 
@@ -173,11 +191,13 @@ EmbedParamKeysMap.set('us', 'subscribeUrl');
 EmbedParamKeysMap.set('gs', 'subscribeTarget');
 EmbedParamKeysMap.set('gc', 'ctaTarget');
 EmbedParamKeysMap.set('sp', 'showPlaylist');
+EmbedParamKeysMap.set('pg', 'pagination');
 EmbedParamKeysMap.set('se', 'playlistSeason');
 EmbedParamKeysMap.set('ct', 'playlistCategory');
 EmbedParamKeysMap.set('ca', 'showCoverArt');
 EmbedParamKeysMap.set('ac', 'accentColor');
 EmbedParamKeysMap.set('th', 'theme');
+EmbedParamKeysMap.set('mt', 'mediaType');
 
 /**
  * Map of embed config property keys to embed parameter keys.
@@ -202,8 +222,10 @@ EmbedConfigKeysMap.set('subscribeUrl', 'us');
 EmbedConfigKeysMap.set('subscribeTarget', 'gs');
 EmbedConfigKeysMap.set('ctaTarget', 'gc');
 EmbedConfigKeysMap.set('showPlaylist', 'sp');
+EmbedConfigKeysMap.set('pagination', 'pg');
 EmbedConfigKeysMap.set('playlistSeason', 'se');
 EmbedConfigKeysMap.set('playlistCategory', 'ct');
 EmbedConfigKeysMap.set('showCoverArt', 'ca');
 EmbedConfigKeysMap.set('accentColor', 'ac');
 EmbedConfigKeysMap.set('theme', 'th');
+EmbedConfigKeysMap.set('mediaType', 'mt');

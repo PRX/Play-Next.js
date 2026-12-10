@@ -1,6 +1,8 @@
-import type { IAudioData, IRss, IRssItem } from '@interfaces/data';
-import { IEmbedConfig } from '@interfaces/config';
-import parseAudioData from './parseAudioData';
+import type { IMediaData, IRss, IRssItem } from '@interfaces/data';
+import type { IEmbedConfig } from '@interfaces/config';
+import { SortEnum } from '@interfaces/buf/pagination_pb';
+import { defaultPagination } from '@lib/buf/pagination';
+import parseMediaData from './parseMediaData';
 
 /**
  * Parse RSS data items into audio data. Items are filtered and truncated before parsing.
@@ -11,7 +13,8 @@ import parseAudioData from './parseAudioData';
 const parseRssItems = (
   rssData: IRss,
   config: IEmbedConfig,
-  itemParser?: Function
+  // eslint-disable-next-line no-unused-vars
+  itemParser?: (rd: IRssItem) => IMediaData
 ) => {
   if (!rssData || !rssData.items?.length) return undefined;
 
@@ -19,8 +22,14 @@ const parseRssItems = (
   const { url: rssImageUrl } = image || {};
   const { image: rssItunesImage, type: rssItunesType } = itunes || {};
   const imageUrl = rssItunesImage || rssImageUrl;
-  const { episodeGuid, showPlaylist, playlistCategory, playlistSeason } =
-    config;
+  const {
+    episodeGuid,
+    showPlaylist,
+    playlistCategory,
+    playlistSeason,
+    pagination = defaultPagination
+  } = config;
+  const itemParserFunc = itemParser || parseMediaData;
   const rssItems = rssData.items
     .filter((item) => !!item.enclosure)
     .map(
@@ -50,6 +59,7 @@ const parseRssItems = (
   let resultItems: IRssItem[];
 
   if (showPlaylist) {
+    const { pageIndex, pageSize, sort } = pagination;
     resultItems = [
       ...[
         // Filter audio by season.
@@ -113,7 +123,17 @@ const parseRssItems = (
             : items,
         // Cap number of items to configured length.
         (items: IRssItem[]) =>
-          showPlaylist === 'all' ? items : items.slice(0, showPlaylist)
+          showPlaylist === 'all' ? items : items.slice(0, showPlaylist),
+        // Pagination sort.
+        (items: IRssItem[]) =>
+          sort === SortEnum.OLDEST ? items.reverse() : items,
+        // Get current page of items.
+        (items: IRssItem[]) => {
+          const maxPageIndex = Math.ceil(items.length / pageSize) - 1;
+          const tracksStartIndex = Math.min(pageIndex, maxPageIndex) * pageSize;
+          const tracksEndIndex = tracksStartIndex + pageSize - 1;
+          return items.slice(tracksStartIndex, tracksEndIndex);
+        }
       ].reduce((a, f) => f(a), rssItems)
     ];
   } else if (episodeGuid && episode) {
@@ -129,7 +149,7 @@ const parseRssItems = (
     resultItems = rssItems[0] && [rssItems[0]];
   }
 
-  // Return resulting items as audio data or `undefined`.
+  // Return resulting items as media data or `undefined`.
   return resultItems?.map(
     (item) =>
       ({
@@ -137,8 +157,8 @@ const parseRssItems = (
         link: link || null,
         ...(imageUrl && { imageUrl }),
         // Parse item into audio data, using passed parser if provided.
-        ...(itemParser || parseAudioData)(item)
-      } as IAudioData)
+        ...itemParserFunc(item)
+      } as ReturnType<typeof itemParserFunc>)
   );
 };
 

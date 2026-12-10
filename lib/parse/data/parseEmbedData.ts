@@ -1,7 +1,10 @@
-import type { IAudioData, IEmbedData, IRss } from '@interfaces/data';
+import type { IMediaData, IEmbedData, IRss } from '@interfaces/data';
 import type { IEmbedConfig } from '@interfaces/config';
+import convertDurationToSeconds from '@lib/convert/string/convertDurationToSeconds';
 import generateAudioUrl from '@lib/generate/string/generateAudioUrl';
 import getServiceFromUrl from '@lib/parse/string/getServiceFromUrl';
+import isVideoMimeType from '@lib/validate/isVideoMimeType';
+import isAudioMimeType from '@lib/validate/isAudioMimeType';
 import parseRssItems from './parseRssItems';
 
 /**
@@ -21,6 +24,7 @@ const parseEmbedData = (config: IEmbedConfig, rssData?: IRss): IEmbedData => {
     audioUrlPreview: configAudioUrlPreview,
     episodeGuid: configEpisodeGuid,
     episodeImageUrl: configImageUrl,
+    mediaType,
     showPlaylist
   } = config;
   const {
@@ -30,6 +34,17 @@ const parseEmbedData = (config: IEmbedConfig, rssData?: IRss): IEmbedData => {
     podcast,
     itunes
   } = rssData || {};
+  const playlistSize =
+    !config.showPlaylist || config.showPlaylist === 'all'
+      ? Infinity
+      : config.showPlaylist;
+  const playlistItems = rssData?.items?.slice(0, playlistSize);
+  const totalEpisodesCount = playlistItems?.length || 0;
+  const totalDuration = (playlistItems || []).reduce(
+    (total, { itunes: itemItunes }) =>
+      total + convertDurationToSeconds(itemItunes.duration),
+    0
+  );
   const { url: rssImageUrl } = rssImage || {};
   const { image: rssItunesImage, owner: rssItunesOwner } = itunes || {};
   const { value: podcastValue, follow: podcastFollow } = podcast || {};
@@ -41,46 +56,94 @@ const parseEmbedData = (config: IEmbedConfig, rssData?: IRss): IEmbedData => {
   const paymentPointer =
     podcastValueRecipient?.address ||
     (process.env.NODE_ENV !== 'production' && process.env.PAYMENT_POINTER);
-  const audioItems = parseRssItems(rssData, config)?.map(
+  const useAudioOnly = isAudioMimeType(mediaType);
+  const mediaItems = parseRssItems(rssData, config)?.map(
     (item) =>
       ({
         ...item,
         // Use feed title as audio items' subtitle.
-        subtitle: rssTitle
-      } as IAudioData)
+        subtitle: rssTitle,
+        ...(useAudioOnly && {
+          // Try to use video source for audio when no audio source was detected.
+          hasAudioSourceAt:
+            item.hasAudioSourceAt !== false
+              ? item.hasAudioSourceAt
+              : item.hasVideoSourceAt,
+          // Disable video for audio embeds.
+          hasVideoSourceAt: false
+        }),
+        ...(!useAudioOnly && {
+          // Try to use audio source for video when no video source was detected.
+          hasVideoSourceAt:
+            item.hasVideoSourceAt !== false
+              ? item.hasVideoSourceAt
+              : item.hasAudioSourceAt,
+          // Disable audio for video embeds.
+          hasAudioSourceAt: false
+        })
+      } as IMediaData)
   );
-  const initialAudioIndex =
-    audioItems &&
+  const initialMediaIndex =
+    mediaItems &&
     (configEpisodeGuid
       ? Math.max(
           0,
-          audioItems.findIndex((item) => item.guid === configEpisodeGuid)
+          mediaItems.findIndex((item) => item.guid === configEpisodeGuid)
         )
       : 0);
-  const audio: IAudioData = {
+  const media: IMediaData = {
     // Establish defaults from feed props.
     ...((rssImageUrl || rssItunesImage) && {
       imageUrl: rssItunesImage || rssImageUrl
     }),
 
     // Override with feed items props.
-    ...(audioItems && {
-      ...audioItems[initialAudioIndex]
+    ...(mediaItems && {
+      ...mediaItems[initialMediaIndex]
     }),
 
     // Override with values from config.
     ...(configTitle && { title: configTitle }),
     ...(configSubtitle && { subtitle: configSubtitle }),
-    ...(configAudioUrl && { url: generateAudioUrl(configAudioUrl) }),
+
+    ...(configAudioUrl &&
+      ((cau, mt) => {
+        const u = new URL(cau);
+        const fn = u.pathname.split('/').pop();
+        const ext = fn.split('.').pop() || 'mp3';
+        const type =
+          // Media type can be just `audio`, which is not a valid source type.
+          (mt?.includes('/') && mt) ||
+          (['mp3'].includes(ext) && 'audio/mpeg') ||
+          (['oga'].includes(ext) && 'audio/ogg') ||
+          (['m4a'].includes(ext) && 'audio/mp4') ||
+          (['opus', 'flac'].includes(ext) && `audio/${ext}`) ||
+          (['ogv', 'ogg'].includes(ext) && 'video/ogg') ||
+          (['mov'].includes(ext) && 'video/quicktime') ||
+          (['avi'].includes(ext) && 'video/x-msvideo') ||
+          (['wmv'].includes(ext) && 'video/x-ms-wmv') ||
+          (['m3u8'].includes(ext) && 'application/x-mpegURL') ||
+          (['mp4', 'webm'].includes(ext) && `video/${ext}`) ||
+          'audio/mpeg';
+        const hasAudioSourceAt = isAudioMimeType(mt || type) && 0;
+        const hasVideoSourceAt = isVideoMimeType(mt || type) && 0;
+        return {
+          sources: [{ type, url: generateAudioUrl(cau), length: 0 }],
+          hasAudioSourceAt,
+          hasVideoSourceAt
+        };
+      })(configAudioUrl, mediaType)),
+
     ...(configAudioUrlPreview && {
       previewUrl: generateAudioUrl(configAudioUrlPreview)
     }),
     ...(configImageUrl && { imageUrl: configImageUrl })
   };
-  const audioHasProps = Object.keys(audio).length > 0 && !!audio.url;
-  const playlist = !!showPlaylist && audioItems;
+  const mediaHasProps =
+    Object.keys(media).length > 0 && !!media.sources?.length;
+  const playlist = !!showPlaylist && mediaItems;
   const bgImageUrl =
-    configBgImageUrl || rssItunesImage || rssImageUrl || audio.imageUrl;
+    configBgImageUrl || rssItunesImage || rssImageUrl || media.imageUrl;
   const followLinks = [
     ...(podcastFollowData?.links
       ? podcastFollowData.links.map((l) => ({
@@ -92,12 +155,13 @@ const parseEmbedData = (config: IEmbedConfig, rssData?: IRss): IEmbedData => {
       ? [{ href: subscribeUrl || feedUrl, text: 'RSS Feed', service: 'rss' }]
       : [])
   ];
-  const shareUrl = showPlaylist ? rssShareUrl : audio.link || rssShareUrl;
+  const shareUrl = showPlaylist ? rssShareUrl : media.link || rssShareUrl;
 
   const data: IEmbedData = {
     ...(bgImageUrl && { bgImageUrl }),
-    ...(audioHasProps && { audio }),
-    ...(playlist && playlist.length > 1 && { playlist }),
+    ...(mediaHasProps && { media }),
+    ...(playlist &&
+      playlist.length > 1 && { playlist, totalEpisodesCount, totalDuration }),
     ...(rssTitle && { rssTitle }),
     ...(shareUrl && { shareUrl }),
     ...(rssItunesOwner && { owner: rssItunesOwner }),

@@ -13,7 +13,12 @@ export interface INextButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
 
 const NextButton: React.FC<INextButtonProps> = (props) => {
-  const { nextTrack } = useContext(PlayerContext);
+  const { state, nextTrack } = useContext(PlayerContext);
+  const { currentTrack, tracks } = state;
+  const currentTrackIndex = tracks.findIndex(
+    ({ guid }) => guid === currentTrack?.guid
+  );
+  const isLastTrack = currentTrackIndex === tracks.length - 1;
 
   const handleClick = () => {
     nextTrack();
@@ -23,6 +28,7 @@ const NextButton: React.FC<INextButtonProps> = (props) => {
     <IconButton
       title="Next Episode (])"
       {...props}
+      disabled={isLastTrack}
       type="button"
       onClick={handleClick}
     >
