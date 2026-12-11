@@ -3,7 +3,7 @@ module.exports = {
     browser: true,
     es2022: true,
     node: true,
-    'jest/globals': true
+    jest: true
   },
   extends: [
     'plugin:react/recommended',

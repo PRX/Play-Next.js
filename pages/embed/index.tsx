@@ -97,9 +97,6 @@ export const getServerSideProps: GetServerSideProps<IPageProps> = async ({
   // 3. Parse config and RSS data into embed data.
   const data = parseEmbedData(config, rssData);
 
-  // eslint-disable-next-line no-console
-  console.info({ req, res }, 'Embed');
-
   return {
     props: { config, data, ...(error && { error }) }
   };

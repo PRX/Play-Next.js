@@ -51,6 +51,7 @@
     "serialize-error": "^11.0.3",
     "sharp": "0.32.6",
     "styled-components": "^6.1.11",
+    "temporal-polyfill": "^1.0.9",
     "videojs-video-element": "^1.4.8"
   },
   "devDependencies": {
@@ -82,7 +83,7 @@
     "prettier": "^2.6.2",
     "sass": "^1.50.0",
     "types-wm": "^1.1.0",
-    "typescript": "^5.4.5",
+    "typescript": "^6.0.3",
     "webpack": "^5.72.0"
   },
   "packageManager": "yarn@1.22.22"
