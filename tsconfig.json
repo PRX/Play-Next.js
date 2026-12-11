@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
-    "target": "ES2018",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "target": "ES2022",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,
@@ -14,21 +18,53 @@
     "isolatedModules": true,
     "jsx": "preserve",
     "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
     "paths": {
-      "@components/*": ["./components/*"],
-      "@config": ["./config"],
-      "@config/*": ["./config/*"],
-      "@contexts/*": ["./contexts/*"],
-      "@interfaces": ["./interfaces"],
-      "@interfaces/*": ["./interfaces/*"],
-      "@lib/*": ["./lib/*"],
-      "@states": ["./states"],
-      "@states/*": ["./states/*"],
-      "@svg": ["./assets/svg/*"],
-      "@styles/*": ["./styles/*"]
+      "@components/*": [
+        "./components/*"
+      ],
+      "@config": [
+        "./config"
+      ],
+      "@config/*": [
+        "./config/*"
+      ],
+      "@contexts/*": [
+        "./contexts/*"
+      ],
+      "@interfaces": [
+        "./interfaces"
+      ],
+      "@interfaces/*": [
+        "./interfaces/*"
+      ],
+      "@lib/*": [
+        "./lib/*"
+      ],
+      "@states": [
+        "./states"
+      ],
+      "@states/*": [
+        "./states/*"
+      ],
+      "@svg": [
+        "./assets/svg/*"
+      ],
+      "@styles/*": [
+        "./styles/*"
+      ]
     },
-    "types": ["jest"],
-    "typeRoots": ["./@types", "./node_modules/@types"]
+    "types": [
+      "jest"
+    ],
+    "typeRoots": [
+      "./@types",
+      "./node_modules/@types"
+    ]
   },
   "include": [
     "next-env.d.ts",
@@ -37,5 +73,9 @@
     "assets/svg/**/*.svg",
     "jest.config.js"
   ],
-  "exclude": ["node_modules", ".next", ".vscode"]
+  "exclude": [
+    "node_modules",
+    ".next",
+    ".vscode"
+  ]
 }

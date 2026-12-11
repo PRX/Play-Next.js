@@ -1,3 +1,4 @@
+import 'temporal-polyfill/global';
 import '@styles/globals.scss';
 import 'prismjs/themes/prism-tomorrow.css';
 import type { AppProps } from 'next/app';
