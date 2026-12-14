@@ -94,10 +94,10 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
     settingsShown;
   const [showMenu, setShowMenu] = useState(false);
   const [playerLayout, setPlayerLayout] = useState<IEmbedLayoutBreakPoint>();
-  const playerMainRef = useRef<HTMLDivElement>();
-  const playerPanelRef = useRef<HTMLDivElement>();
-  const playerControlsRef = useRef<HTMLDivElement>();
-  const playerMenuRef = useRef<HTMLDivElement>();
+  const playerMainRef = useRef<HTMLDivElement>(undefined);
+  const playerPanelRef = useRef<HTMLDivElement>(undefined);
+  const playerControlsRef = useRef<HTMLDivElement>(undefined);
+  const playerMenuRef = useRef<HTMLDivElement>(undefined);
   const layoutBreakpoints = useRef<IEmbedLayoutBreakPoint[]>([
     { name: 'init', minWidth: 0 }
   ]);

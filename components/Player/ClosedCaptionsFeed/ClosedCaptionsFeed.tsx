@@ -467,7 +467,7 @@ const Caption = ({
       } as CSSProperties
     })
   };
-  const bodyRef = useRef<HTMLDivElement>();
+  const bodyRef = useRef<HTMLDivElement>(undefined);
 
   useEffect(() => {
     setIsComplete(currentCue?.startTime > endTime);
@@ -548,8 +548,8 @@ const ClosedCaptionsFeed: React.FC<IClosedCaptionsProps> = ({
     [currentTextTrack]
   );
 
-  const scrollAreaRef = useRef<HTMLDivElement>();
-  const currentCaptionRef = useRef<HTMLElement>();
+  const scrollAreaRef = useRef<HTMLDivElement>(undefined);
+  const currentCaptionRef = useRef<HTMLElement>(undefined);
   const setScrollAreaRef = (elm: HTMLDivElement) => {
     if (!elm) return;
 

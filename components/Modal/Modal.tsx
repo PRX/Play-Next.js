@@ -27,7 +27,7 @@ const Modal: React.FC<IModalProps> = ({
   portalId = 'modal-portal-wrapper',
   className
 }) => {
-  const closeButtonRef = useRef<HTMLButtonElement>();
+  const closeButtonRef = useRef<HTMLButtonElement>(undefined);
 
   const handleClick = () => {
     if (onClose) {

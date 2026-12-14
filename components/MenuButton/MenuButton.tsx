@@ -32,8 +32,8 @@ const MenuButton: React.FC<IMenuButtonProps> = ({
   onClick,
   ...props
 }) => {
-  const buttonRef = useRef<HTMLButtonElement>();
-  const promptRef = useRef<HTMLButtonElement>();
+  const buttonRef = useRef<HTMLButtonElement>(undefined);
+  const promptRef = useRef<HTMLButtonElement>(undefined);
   const [copiedClass, setCopiedClass] = useState<string>();
   const [promptHoverClass, setPromptHoverClass] = useState<string>();
   const promptId = `prompt: ${label}`;
