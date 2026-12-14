@@ -1,3 +1,4 @@
+@use 'sass:math';
 @use '@styles/colors';
 @use '@styles/grid';
 @use '@styles/theme';
@@ -93,7 +94,7 @@ $player-text-color: colors.$white;
   &.withPlaylist {
     height: 100dvh;
     display: grid;
-    grid-template-rows: calc(100dvw / var(--video--aspect-ratio, (16 / 9))) 1fr;
+    grid-template-rows: calc(100dvw / var(--video--aspect-ratio, math.div(16, 9))) 1fr;
   }
 }
 
@@ -423,7 +424,7 @@ $player-text-color: colors.$white;
 .footerMenus {
   display: flex;
   align-items: center;
-  gap: $player-gap / 2;
+  gap: math.div($player-gap, 2);
 }
 
 .playlist {

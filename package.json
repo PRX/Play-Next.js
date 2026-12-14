@@ -83,7 +83,7 @@
     "jest-environment-jsdom": "^30.5.2",
     "pino-pretty": "^13.0.0",
     "prettier": "^2.6.2",
-    "sass": "^1.50.0",
+    "sass": "^1.109.0",
     "types-wm": "^1.1.0",
     "typescript": "^6.0.3",
     "webpack": "^5.72.0"

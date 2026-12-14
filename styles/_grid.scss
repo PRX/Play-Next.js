@@ -1,3 +1,5 @@
+@use 'sass:list';
+
 @mixin stacked($pseudoElms...) {
   display: grid;
   isolation: isolate;
@@ -7,8 +9,8 @@
     grid-row: 1 / -1;
   }
 
-  @for $i from 0 to length($pseudoElms) {
-    &::#{nth($pseudoElms, $i + 1)} {
+  @for $i from 0 to list.length($pseudoElms) {
+    &::#{list.nth($pseudoElms, $i + 1)} {
       grid-column: 1 / -1;
       grid-row: 1 / -1;
     }
