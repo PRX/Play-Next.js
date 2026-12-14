@@ -9,9 +9,6 @@ const path = require('path');
 const nextConfig = {
   output: 'standalone',
   reactStrictMode: true,
-  experimental: {
-    instrumentationHook: true
-  },
   images: {
     minimumCacheTTL: 31536000,
     remotePatterns: [
@@ -60,6 +57,33 @@ const nextConfig = {
       }
     ];
   },
+  /**
+   * Builds currently use webpack (`--webpack` flag in package.json scripts).
+   * Turbopack does not support the ICSS `:export` blocks our SCSS modules use
+   * to expose theme custom properties to `ThemeVars`. This config resolves
+   * aliases and SVGs correctly under Turbopack, for when that is migrated.
+   */
+  turbopack: {
+    resolveAlias: {
+      '@components/*': './components/*',
+      '@config': './config',
+      '@config/*': './config/*',
+      '@contexts/*': './contexts/*',
+      '@interfaces': './interfaces',
+      '@interfaces/*': './interfaces/*',
+      '@lib/*': './lib/*',
+      '@states': './states',
+      '@states/*': './states/*',
+      '@styles/*': './styles/*',
+      '@svg/*': './assets/svg/*'
+    },
+    rules: {
+      '*.svg': {
+        loaders: ['@svgr/webpack'],
+        as: '*.js'
+      }
+    }
+  },
   webpack(config) {
     const newConfig = {
       ...config,
@@ -73,8 +97,7 @@ const nextConfig = {
           '@interfaces': path.join(__dirname, 'interfaces'),
           '@lib': path.join(__dirname, 'lib'),
           '@states': path.join(__dirname, 'states'),
-          '@svg': path.join(__dirname, 'assets', 'svg'),
-          '@theme': path.join(__dirname, 'theme')
+          '@svg': path.join(__dirname, 'assets', 'svg')
         }
       }
     };

@@ -35,7 +35,7 @@ function logger(
   });
 }
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const requestedAt = Temporal.Now.instant();
   const url = request.nextUrl.clone();
 
@@ -74,7 +74,7 @@ export async function middleware(request: NextRequest) {
    */
   const response = NextResponse.next();
 
-  if (true || deploymentEnv !== 'development') {
+  if (deploymentEnv !== 'development') {
     logger(request, response, requestedAt);
   }
 
@@ -83,7 +83,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    '/_next/image',
     // All routes to non-static assets.
     '/((?!_next/static|favicon.ico|.well-known|fonts).*)'
   ]

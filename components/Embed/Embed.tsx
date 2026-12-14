@@ -38,6 +38,7 @@ import ClosedCaptions from '@components/Player/ClosedCaptions';
 import ClosedCaptionsFeed from '@components/Player/ClosedCaptionsFeed';
 import styles from './Embed.module.scss';
 import EmbedSettingsMenu from './EmbedSettingsMenu';
+import { inertProps } from '@lib/react/inertProps';
 
 // Define dynamic component imports.
 const PrxLogo = dynamic(() => import('@svg/logos/PRX-Logo-Horizontal.svg'));
@@ -307,7 +308,7 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
               {canShowCoverArt && (
                 <div
                   className={styles.coverArt}
-                  {...(modalShown && { inert: '' })}
+                  {...(modalShown && inertProps)}
                 >
                   <CoverArt />
 
@@ -315,7 +316,7 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
                     <div
                       className={clsx(styles.modals, styles.closedCaptionsFeed)}
                       id="embed-closed-caption-modal"
-                      {...(!closedCaptionsShown && { inert: '' })}
+                      {...(!closedCaptionsShown && inertProps)}
                     />
                   )}
                 </div>
@@ -323,7 +324,7 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
 
               <div
                 className={styles.playerContainer}
-                {...(modalShown && { inert: '' })}
+                {...(modalShown && inertProps)}
               >
                 <BackgroundImage
                   imageUrl={bgImageUrl}
@@ -379,7 +380,8 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
                       ref={playerControlsRef}
                       className={clsx(styles.controls, menuShownClass)}
                       {...(showMenu &&
-                        playerLayout?.name === 'compact' && { inert: '' })}
+                        playerLayout?.name === 'compact' &&
+                        inertProps)}
                     >
                       {canShowPlaylist && (
                         <PreviousButton
@@ -412,7 +414,8 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
                       ref={playerMenuRef}
                       className={clsx(styles.menu, menuShownClass)}
                       {...(!showMenu &&
-                        playerLayout?.name === 'compact' && { inert: '' })}
+                        playerLayout?.name === 'compact' &&
+                        inertProps)}
                       style={{
                         // Initialize hidden in compact layout to prevent content flash.
                         ...(playerLayout?.name === 'compact' && {
@@ -507,7 +510,7 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
                   <div
                     className={styles.modals}
                     id="embed-closed-caption-modal"
-                    {...(!closedCaptionsShown && { inert: '' })}
+                    {...(!closedCaptionsShown && inertProps)}
                   />
                 )}
               </div>
@@ -515,7 +518,7 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
               {canShowPlaylist && (
                 <div
                   className={styles.playlist}
-                  {...(modalShown && { inert: '' })}
+                  {...(modalShown && inertProps)}
                 >
                   <Playlist
                     style={{ height: '100%' }}
@@ -530,7 +533,7 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
                 <div
                   className={styles.modals}
                   id="embed-modals"
-                  {...(!modalShown && { inert: '' })}
+                  {...(!modalShown && inertProps)}
                 />
               )}
             </Player>

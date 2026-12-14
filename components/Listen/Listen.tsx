@@ -43,6 +43,7 @@ import styles from './Listen.module.scss';
 import episodeCardStyles from './EpisodeList/EpisodeCard/EpisodeCard.module.scss';
 import FollowLinks from './FollowLinks';
 import VideoOverlay from './VideoOverlay';
+import { inertProps } from '@lib/react/inertProps';
 
 // const FollowLinks = dynamic(() => import('./FollowLinks'));
 
@@ -386,7 +387,7 @@ const Listen = ({ config, data }: IListenPageProps) => {
         <div className={styles.main}>
           <div
             className={clsx(styles.viewContainer, styles.podcastView)}
-            {...(view.indexOf('podcast') === -1 && { inert: '' })}
+            {...(view.indexOf('podcast') === -1 && inertProps)}
           >
             <div className={styles.podcastInfo}>
               <div className={styles.podcastContent}>
@@ -404,7 +405,7 @@ const Listen = ({ config, data }: IListenPageProps) => {
           </div>
           <div
             className={clsx(styles.viewContainer, styles.episodeView)}
-            {...(view.indexOf('episode') === -1 && { inert: '' })}
+            {...(view.indexOf('episode') === -1 && inertProps)}
           >
             <Episode
               key={episode?.guid}

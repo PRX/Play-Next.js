@@ -338,7 +338,7 @@ $player-text-color: colors.$white;
 
 .panel {
   --iconButton--background-color: hsl(
-    from var(var(--player-text-color)) h s l / 0.5
+    from var(--player-text-color) h s l / 0.5
   );
   --iconButton--size: 1.5rem;
   --iconButton--padding: 0.25rem;
@@ -346,7 +346,7 @@ $player-text-color: colors.$white;
   --playButton--padding: 0.25rem;
   --settingsMenuButton--size: 1.5rem;
   --settingsMenuButton--background-color--hover: hsl(
-    from var(var(--player-text-color)) h s l / 0.5
+    from var(--player-text-color) h s l / 0.5
   );
 
   grid-area: PANEL;

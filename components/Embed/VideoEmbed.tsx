@@ -37,6 +37,7 @@ import styles from './VideoEmbed.module.scss';
 import EmbedSettingsMenu from './EmbedSettingsMenu';
 import VideoElement from './VideoElement';
 import VideoUIWrapper from './VideoUIWrapper';
+import { inertProps } from '@lib/react/inertProps';
 
 // Define dynamic component imports.
 const PrxLogo = dynamic(() => import('@svg/logos/PRX-Logo-Horizontal.svg'));
@@ -283,7 +284,7 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
             >
               <div
                 className={styles.playerContainer}
-                {...(modalShown && { inert: '' })}
+                {...(modalShown && inertProps)}
               >
                 <VideoElement
                   className={styles.video}
@@ -333,7 +334,8 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
                       ref={playerControlsRef}
                       className={clsx(styles.controls, menuShownClass)}
                       {...(showMenu &&
-                        playerLayout?.name === 'compact' && { inert: '' })}
+                        playerLayout?.name === 'compact' &&
+                        inertProps)}
                     >
                       {canShowPlaylist && (
                         <PreviousButton
@@ -369,7 +371,8 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
                       ref={playerMenuRef}
                       className={clsx(styles.menu, menuShownClass)}
                       {...(!showMenu &&
-                        playerLayout?.name === 'compact' && { inert: '' })}
+                        playerLayout?.name === 'compact' &&
+                        inertProps)}
                       // style={{
                       //   // Initialize hidden in compact layout to prevent content flash.
                       //   ...(playerLayout?.name === 'compact' && {
@@ -458,7 +461,7 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
               {canShowPlaylist && (
                 <div
                   className={styles.playlist}
-                  {...(modalShown && { inert: '' })}
+                  {...(modalShown && inertProps)}
                 >
                   <Playlist
                     style={{ height: '100%' }}
@@ -473,7 +476,7 @@ const Embed = ({ config, data, mode }: IEmbedProps) => {
                 <div
                   className={styles.modals}
                   id="embed-modals"
-                  {...(!modalShown && { inert: '' })}
+                  {...(!modalShown && inertProps)}
                 />
               )}
             </Player>
