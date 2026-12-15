@@ -65,8 +65,6 @@ const FollowLinks: React.FC<IFollowLinksProps> = ({
     };
   }, []);
 
-  console.log(links);
-
   if (!links || links?.length <= 1) return null;
 
   const followLinks = [...links.slice(0, -1)];
@@ -74,8 +72,6 @@ const FollowLinks: React.FC<IFollowLinksProps> = ({
   // badges shown. Maybe n badges when total badges greater than is n+3, else
   // all badges.
   const badgeLinks = followLinks.splice(0);
-
-  console.log(followLinks);
 
   return (
     <div className={clsx(styles.root, className)} {...props} ref={rootRef}>
