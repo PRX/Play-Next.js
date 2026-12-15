@@ -1,5 +1,5 @@
-import { IRss, IRssItem } from '@interfaces/data';
-import { IEmbedConfig } from '@interfaces/config';
+import type { IRss, IRssItem } from '@interfaces/data';
+import type { IEmbedConfig } from '@interfaces/config';
 import parseRssItems from './parseRssItems';
 
 describe('lib/parse/data', () => {

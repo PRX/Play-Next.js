@@ -1,4 +1,4 @@
-import { IRss } from '@interfaces/data';
+import type { IRss } from '@interfaces/data';
 import parseListenData from './parseListenData';
 
 describe('lib/parse/data', () => {

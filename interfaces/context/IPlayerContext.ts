@@ -4,8 +4,8 @@
  * player.
  */
 
-import { RefObject } from 'react';
-import { IMediaData } from '@interfaces/data';
+import type { RefObject } from 'react';
+import type { IMediaData } from '@interfaces/data';
 import type { IPlayerState } from '@interfaces/states';
 import type { IPlayerAction } from '@states/player/Player.actions';
 import type { IStateContext } from './IStateContext';

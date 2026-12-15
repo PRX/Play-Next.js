@@ -3,10 +3,10 @@
  * Defines reducer for handling player volume actions.
  */
 
-import { IPlayerVolumeState } from '@interfaces/states/player';
+import type { IPlayerVolumeState } from '@interfaces/states/player';
 import {
   PlayerActionTypes as ActionTypes,
-  IPlayerAction
+  type IPlayerAction
 } from './Player.actions';
 
 export const playerVolumeInitialState: IPlayerVolumeState = {

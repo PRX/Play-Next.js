@@ -1,5 +1,5 @@
-import { IEmbedConfig } from '@interfaces/config';
-import { IPageError } from '@interfaces/error';
+import type { IEmbedConfig } from '@interfaces/config';
+import type { IPageError } from '@interfaces/error';
 
 export interface IPageProps {
   config: IEmbedConfig;

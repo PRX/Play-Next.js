@@ -1,6 +1,6 @@
-import { IRssPodcastTranscriptJson } from '@interfaces/data/IRssPodcast';
+import type { IRssPodcastTranscriptJson } from '@interfaces/data/IRssPodcast';
 import convertSecondsToDuration, {
-  ConvertSecondsToDurationOptions
+  type ConvertSecondsToDurationOptions
 } from './convertSecondsToDuration';
 
 /**

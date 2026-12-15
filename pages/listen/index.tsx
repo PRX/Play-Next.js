@@ -12,7 +12,7 @@ import fetchRssProxy from '@lib/fetch/rss/fetchRssProxy';
 import parseListenData from '@lib/parse/data/parseListenData';
 import Listen from '@components/Listen';
 import Player from '@components/Player';
-import { IPageError } from '@interfaces/error';
+import type { IPageError } from '@interfaces/error';
 import ReqError from '@lib/error/ReqError';
 
 const ListenPage = ({ data, config, error }: IListenPageProps) => {

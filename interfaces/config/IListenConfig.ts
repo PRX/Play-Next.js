@@ -2,8 +2,8 @@
  * Defines listen config interfaces and types.
  */
 
-import { ParsedUrlQuery } from 'querystring';
-import { Pagination } from '@interfaces/buf/pagination_pb';
+import type { ParsedUrlQuery } from 'querystring';
+import type { Pagination } from '@interfaces/buf/pagination_pb';
 
 // !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // !! If these change ALL EXISTING EMBEDS WILL BREAK !!

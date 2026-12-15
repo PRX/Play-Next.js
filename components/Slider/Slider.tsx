@@ -4,7 +4,7 @@
  */
 
 import type React from 'react';
-import { type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { useRef, useEffect } from 'react';
 import clsx from 'clsx';
 import styles from './Slider.module.scss';

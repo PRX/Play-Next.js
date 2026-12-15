@@ -4,7 +4,7 @@
  */
 
 import type { IListenEpisodeData } from '@interfaces/data';
-import { CSSProperties, useCallback, useContext, useMemo } from 'react';
+import { type CSSProperties, useCallback, useContext, useMemo } from 'react';
 import clsx from 'clsx';
 import { filesize } from 'filesize';
 import IconButton from '@components/IconButton';

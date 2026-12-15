@@ -5,7 +5,7 @@
 
 import type React from 'react';
 import clsx from 'clsx';
-import Modal, { IModalProps } from '@components/Modal/Modal';
+import Modal, { type IModalProps } from '@components/Modal/Modal';
 import MenuButton from '@components/MenuButton';
 import IconButton from '@components/IconButton';
 import FavoriteIcon from '@svg/icons/Favorite.svg';

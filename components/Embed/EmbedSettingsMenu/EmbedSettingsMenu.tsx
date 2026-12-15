@@ -5,7 +5,7 @@
 
 import type React from 'react';
 import clsx from 'clsx';
-import Modal, { IModalProps } from '@components/Modal/Modal';
+import Modal, { type IModalProps } from '@components/Modal/Modal';
 import PlaybackRateControls from '@components/Player/PlaybackSpeedControls';
 import SettingsMenuButton from '@components/Player/SettingsMenuButton';
 import VolumeControls from '@components/Player/VolumeControls';

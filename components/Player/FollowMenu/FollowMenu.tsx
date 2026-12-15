@@ -6,7 +6,7 @@
 import type React from 'react';
 import type { IRssPodcastFollowLink } from '@interfaces/data';
 import clsx from 'clsx';
-import Modal, { IModalProps } from '@components/Modal/Modal';
+import Modal, { type IModalProps } from '@components/Modal/Modal';
 import MenuButton from '@components/MenuButton';
 import IconButton from '@components/IconButton';
 import serviceAssetsMap from '@config/ServiceAssetsMap';

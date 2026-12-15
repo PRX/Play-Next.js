@@ -4,10 +4,10 @@
  */
 
 import type React from 'react';
-import { ChangeEvent, useContext } from 'react';
+import { type ChangeEvent, useContext } from 'react';
 import clsx from 'clsx';
 import PlayerContext from '@contexts/PlayerContext';
-import RadioGroup, { RadioGroupOption } from '@components/RadioGroup';
+import RadioGroup, { type RadioGroupOption } from '@components/RadioGroup';
 import styles from './PlaybackRateControls.module.scss';
 
 export type PlaybackRateControlsProps = {

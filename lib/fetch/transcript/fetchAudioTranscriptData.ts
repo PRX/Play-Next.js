@@ -1,4 +1,4 @@
-import { IMediaData, SpeakerSegmentsBlock } from '@interfaces/data';
+import type { IMediaData, SpeakerSegmentsBlock } from '@interfaces/data';
 
 const fetchAudioTranscriptData = async (episode: IMediaData) => {
   if (!episode?.transcripts) return null;

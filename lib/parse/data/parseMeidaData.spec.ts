@@ -1,4 +1,4 @@
-import { IRssItem } from '@interfaces/data';
+import type { IRssItem } from '@interfaces/data';
 import parseMediaData from './parseMediaData';
 
 describe('lib/parse/data', () => {

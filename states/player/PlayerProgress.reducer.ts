@@ -3,10 +3,10 @@
  * Defines reducer for handling player progress actions.
  */
 
-import { IPlayerProgressState } from '@interfaces/states/player';
+import type { IPlayerProgressState } from '@interfaces/states/player';
 import {
   PlayerActionTypes as ActionTypes,
-  IPlayerAction
+  type IPlayerAction
 } from './Player.actions';
 
 export const playerProgressInitialState: IPlayerProgressState = {

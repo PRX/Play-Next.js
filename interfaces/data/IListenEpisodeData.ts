@@ -2,7 +2,7 @@
  * Defines episode data interfaces and types.
  */
 
-import { IMediaData } from './IMediaData';
+import type { IMediaData } from './IMediaData';
 
 export interface IListenEpisodeData extends IMediaData {
   /**

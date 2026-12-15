@@ -3,7 +3,7 @@
  * Define types for transcript data and conversions.
  */
 
-import { IRssPodcastTranscriptJsonSegment } from './IRssPodcast';
+import type { IRssPodcastTranscriptJsonSegment } from './IRssPodcast';
 
 export type TranscriptTypeConversion<ConvertToType = string> = {
   check(ct: string, t: string): boolean;

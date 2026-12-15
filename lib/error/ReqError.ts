@@ -1,4 +1,4 @@
-import { IncomingMessage } from 'http';
+import type { IncomingMessage } from 'http';
 
 class ReqError extends Error {
   public req: IncomingMessage;

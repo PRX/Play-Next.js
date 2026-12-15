@@ -1,5 +1,5 @@
 import 'temporal-polyfill/global';
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 
 const deploymentEnv =
   process.env.PRX_ENVIRONMENT || process.env.NODE_ENV || 'development';

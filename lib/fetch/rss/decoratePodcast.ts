@@ -1,4 +1,4 @@
-import {
+import type {
   IRssPodcastFollow,
   IRssPodcastValue,
   IRssPodcastValueRecipient

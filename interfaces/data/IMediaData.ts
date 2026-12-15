@@ -2,7 +2,7 @@
  * Defines media data interfaces and types.
  */
 
-import {
+import type {
   IRssPodcastTranscript,
   IRssPodcastTranscriptJson
 } from './IRssPodcast';

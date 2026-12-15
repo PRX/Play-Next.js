@@ -3,7 +3,7 @@
  */
 
 import type Parser from 'rss-parser';
-import { IRssPodcast } from './IRssPodcast';
+import type { IRssPodcast } from './IRssPodcast';
 
 export interface IRssItem extends Parser.Item {
   [key: string]: any;

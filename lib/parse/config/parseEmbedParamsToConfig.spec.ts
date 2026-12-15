@@ -1,4 +1,4 @@
-import { IEmbedParams } from '@interfaces/config';
+import type { IEmbedParams } from '@interfaces/config';
 import parseEmbedParamsToConfig from './parseEmbedParamsToConfig';
 
 describe('lib/parse/config', () => {

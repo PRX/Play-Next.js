@@ -2,9 +2,9 @@
  * Define RSS interface and types.
  */
 
-import Parser from 'rss-parser';
-import { IRssItem } from './IRssItem';
-import { IRssPodcast } from './IRssPodcast';
+import type Parser from 'rss-parser';
+import type { IRssItem } from './IRssItem';
+import type { IRssPodcast } from './IRssPodcast';
 
 export interface IRss extends Parser.Output<IRssItem> {
   /**

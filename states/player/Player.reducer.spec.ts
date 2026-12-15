@@ -1,4 +1,4 @@
-import { IMediaData } from '@interfaces/data';
+import type { IMediaData } from '@interfaces/data';
 import { PlayerActionTypes } from './Player.actions';
 import { playerInitialState, playerStateReducer } from './Player.reducer';
 

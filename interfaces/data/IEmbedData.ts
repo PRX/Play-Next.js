@@ -3,7 +3,7 @@
  */
 
 import type { IMediaData } from './IMediaData';
-import { IRssPodcastFollowLink } from './IRssPodcast';
+import type { IRssPodcastFollowLink } from './IRssPodcast';
 
 /**
  * Embed data interface.

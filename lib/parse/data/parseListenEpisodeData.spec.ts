@@ -1,4 +1,4 @@
-import { IRssItem } from '@interfaces/data';
+import type { IRssItem } from '@interfaces/data';
 import parseListenEpisodeData from './parseListenEpisodeData';
 
 describe('lib/parse/data', () => {

@@ -12,7 +12,7 @@ import type {
 import {
   createContext,
   forwardRef,
-  KeyboardEventHandler,
+  type KeyboardEventHandler,
   useCallback,
   useContext,
   useEffect,
