@@ -27,7 +27,7 @@ const BackgroundImage: React.FC<IBackgroundImageProps> = ({
       fill
       priority
       aria-hidden
-      loading='eager'
+      loading="eager"
     />
   </div>
 );

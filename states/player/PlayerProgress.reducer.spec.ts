@@ -8,7 +8,7 @@ describe('states/player', () => {
   describe('playerProgressStateReducer', () => {
     test('should return current state for unknown actions', () => {
       const result = playerProgressStateReducer(playerProgressInitialState, {
-        /* @ts-ignore */
+        /* @ts-expect-error */
         type: 'UNKNOWN_ACTION'
       });
 

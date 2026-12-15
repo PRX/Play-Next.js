@@ -242,7 +242,7 @@ const MebMonetized: React.FC<IMebMonetizedProps> = ({
               <div ref={pipStream} className={styles.stream}>
                 {[...Array(8)].map((v, index) => (
                   <StreamPip
-                    // eslint-disable-next-line react/no-array-index-key
+                    // biome-ignore lint/suspicious/noArrayIndexKey: Items have no stable identity; order is static.
                     key={index}
                   />
                 ))}

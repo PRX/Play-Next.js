@@ -12,7 +12,7 @@ import Marquee from '@components/Marquee';
 import ExplicitIcon from '@svg/icons/Explicit.svg';
 import styles from './PlayerText.module.scss';
 
-export interface IPlayerTextProps {}
+export type IPlayerTextProps = {};
 
 const PlayerText: React.FC<IPlayerTextProps> = () => {
   const { state } = useContext(PlayerContext);
@@ -21,7 +21,7 @@ const PlayerText: React.FC<IPlayerTextProps> = () => {
 
   const wrapWords = (text: string) =>
     text?.match(/\s*\S+/g).map((word, i) => (
-      // eslint-disable-next-line react/no-array-index-key
+      // biome-ignore lint/suspicious/noArrayIndexKey: Items have no stable identity; order is static.
       <span key={`${word}:${i}`}>{word}</span>
     ));
 

@@ -5,7 +5,7 @@ describe('states/player', () => {
   describe('embedStateReducer', () => {
     test('should return current state for unknown actions', () => {
       const result = embedStateReducer(embedInitialState, {
-        /* @ts-ignore */
+        /* @ts-expect-error */
         type: 'UNKNOWN_ACTION'
       });
 

@@ -101,6 +101,14 @@ Yes, We are using typescript. This will require some extra steps to provide expl
 
 It is highly recommended to use an IDE that either supports typescript or has a plugin for typescript. This project provides [Visual Studio Code](https://code.visualstudio.com/) settings presets for linting and formatting javascript and typescript.
 
+### Linting and Formatting
+
+Linting and formatting are handled by [Biome](https://biomejs.dev/) (configured in `biome.json`). Install the [Biome VS Code extension](https://marketplace.visualstudio.com/items?itemName=biomejs.biome) for editor integration.
+
+- `yarn lint` - Check linting and formatting.
+- `yarn lint:fix` - Apply safe lint fixes and formatting.
+- `yarn format` - Apply formatting only.
+
 ### Importing Module Exports
 
 When importing module exports, do not use relative import paths for exports not local to the importing module. For example, when importing a function from `./lib` in your component in `./components/MyComponent`, use `import myFunction from '@lib/myFunction';` instead of `import myFunction from '../../lib/myFunction';`

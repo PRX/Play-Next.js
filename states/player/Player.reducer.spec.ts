@@ -6,7 +6,7 @@ describe('states/player', () => {
   describe('playerStateReducer', () => {
     test('should return current state for unknown actions', () => {
       const result = playerStateReducer(playerInitialState, {
-        /* @ts-ignore */
+        /* @ts-expect-error */
         type: 'UNKNOWN_ACTION'
       });
 

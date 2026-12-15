@@ -1,4 +1,3 @@
-/* eslint-disable global-require */
 import 'temporal-polyfill/global';
 
 export async function register() {

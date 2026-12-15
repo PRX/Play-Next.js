@@ -1,8 +1,8 @@
-import Error from 'next/error';
+import ErrorPage from 'next/error';
 
 function PlayError(props) {
   const { statusCode } = props;
-  return <Error statusCode={statusCode} />;
+  return <ErrorPage statusCode={statusCode} />;
 }
 
 PlayError.getInitialProps = ({ res, err }) => {

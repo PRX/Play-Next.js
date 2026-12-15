@@ -60,7 +60,6 @@ type SegmentProps = {
 };
 
 type ClosedCaptionsContextProps = {
-  // eslint-disable-next-line no-unused-vars
   setScrollTarget?(element: HTMLElement, cue: VTTCue): void;
   currentCue?: VTTCue;
 };
@@ -558,7 +557,6 @@ const ClosedCaptionsFeed: React.FC<IClosedCaptionsProps> = ({
     // When first setting the scroll area, reset scrollTop of element.
     // Only apply fix if the player hasn't changed the currentTime from default (null or 0).
     if (!scrollAreaRef.current && !currentTime) {
-      // eslint-disable-next-line no-param-reassign
       elm.scrollTop = 0;
     }
 
@@ -757,7 +755,6 @@ const ClosedCaptionsFeed: React.FC<IClosedCaptionsProps> = ({
 
   const handleAddTrack = useCallback(
     (e: TrackEvent) => {
-      // eslint-disable-next-line no-param-reassign
       e.track.mode = 'showing';
 
       // Watch track till it has cues loaded.

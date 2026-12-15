@@ -1,4 +1,3 @@
-/* eslint-disable no-unused-vars */
 /**
  * @file IStateContext.ts
  * Interface for player context. Extends IStateContext and props specific to

@@ -351,7 +351,7 @@ const Listen = ({ config, data }: IListenPageProps) => {
               alt={`Logo for ${title}`}
               fill
               sizes={logoSizes}
-              loading='eager'
+              loading="eager"
             />
           </div>
           <div className={styles.podcastHeading}>

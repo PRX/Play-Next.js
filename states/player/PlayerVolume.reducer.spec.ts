@@ -8,7 +8,7 @@ describe('states/player', () => {
   describe('playerVolumeStateReducer', () => {
     test('should return current state for unknown actions', () => {
       const result = playerVolumeStateReducer(playerVolumeInitialState, {
-        /* @ts-ignore */
+        /* @ts-expect-error */
         type: 'UNKNOWN_ACTION'
       });
 

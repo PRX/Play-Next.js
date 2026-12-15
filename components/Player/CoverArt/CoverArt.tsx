@@ -11,7 +11,7 @@ import PrxImage from '@components/PrxImage';
 import PlayerContext from '@contexts/PlayerContext';
 import styles from './CoverArt.module.scss';
 
-export interface ICoverArtProps {}
+export type ICoverArtProps = {};
 
 const CoverArt: React.FC<ICoverArtProps> = () => {
   const {

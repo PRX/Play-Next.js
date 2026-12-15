@@ -60,7 +60,7 @@ describe('lib/parse/config', () => {
     });
 
     test('should ignore unexpected params', () => {
-      /* @ts-ignore */
+      /* @ts-expect-error */
       const result = parseEmbedConfigToParams({ tt: 'TITLE', foo: 'bar' });
 
       /* @ts-ignore */

@@ -6,7 +6,7 @@
 import type { GetServerSideProps } from 'next';
 import type { IRss } from '@interfaces/data';
 import type { IListenPageProps, IPageProps } from '@interfaces/page';
-import Error from 'next/error';
+import ErrorPage from 'next/error';
 import parseListenParamsToConfig from '@lib/parse/config/parseListenParamsToConfig';
 import fetchRssProxy from '@lib/fetch/rss/fetchRssProxy';
 import parseListenData from '@lib/parse/data/parseListenData';
@@ -19,7 +19,7 @@ const ListenPage = ({ data, config, error }: IListenPageProps) => {
   const { episodes } = data;
 
   if (error) {
-    return <Error statusCode={error.statusCode} title={error.message} />;
+    return <ErrorPage statusCode={error.statusCode} title={error.message} />;
   }
 
   return (

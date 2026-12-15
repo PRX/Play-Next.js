@@ -33,7 +33,7 @@ const PrxImage = forwardRef<HTMLImageElement, IPrxImageProps>(
     ) : (
       (fill && (
         <div className={styles.wrapper}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {/* biome-ignore lint/performance/noImgElement: Image optimization is intentionally bypassed here. */}
           <img
             ref={ref}
             src={src as string}
@@ -44,7 +44,7 @@ const PrxImage = forwardRef<HTMLImageElement, IPrxImageProps>(
           />
         </div>
       )) || (
-        // eslint-disable-next-line @next/next/no-img-element
+        // biome-ignore lint/performance/noImgElement: Image optimization is intentionally bypassed here.
         <img
           ref={ref}
           src={src as string}

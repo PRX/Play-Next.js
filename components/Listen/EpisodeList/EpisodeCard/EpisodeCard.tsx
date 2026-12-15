@@ -25,7 +25,7 @@ import styles from './EpisodeCard.module.scss';
 export interface IEpisodeCardProps {
   index: number;
   episode: IListenEpisodeData;
-  onEpisodeClick(guid: string): void; // eslint-disable-line no-unused-vars
+  onEpisodeClick(guid: string): void;
 }
 
 const EpisodeCard = ({ index, episode, onEpisodeClick }: IEpisodeCardProps) => {

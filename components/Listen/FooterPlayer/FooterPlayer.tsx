@@ -28,7 +28,7 @@ import PlaybackSpeedIcon from '@svg/icons/PlaybackSpeed.svg';
 import { IMediaData } from '@interfaces/data';
 import styles from './FooterPlayer.module.scss';
 
-export interface IFooterPlayerProps {}
+export type IFooterPlayerProps = {};
 
 const FooterPlayer = forwardRef<HTMLDivElement, IFooterPlayerProps>(
   (props, ref) => {

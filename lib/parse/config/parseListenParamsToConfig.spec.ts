@@ -69,7 +69,7 @@ describe('lib/parse/config', () => {
       /* @ts-ignore */
       const result = parseListenParamsToConfig({ foo: 'bar' });
 
-      /* @ts-ignore */
+      /* @ts-expect-error */
       expect(result.foo).toBeUndefined();
     });
   });
