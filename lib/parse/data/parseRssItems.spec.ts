@@ -1,5 +1,7 @@
+import { create } from '@bufbuild/protobuf';
 import { IRss, IRssItem } from '@interfaces/data';
 import { IEmbedConfig } from '@interfaces/config';
+import { PaginationSchema } from '@interfaces/buf/pagination_pb';
 import parseRssItems from './parseRssItems';
 
 describe('lib/parse/data', () => {
@@ -188,6 +190,21 @@ describe('lib/parse/data', () => {
       expect(result.length).toBe(2);
       expect(result[0].guid).toBe('foo-1');
       expect(result[1].guid).toBe('foo-2');
+    });
+
+    test('should return full pages of page size', () => {
+      const pages = [0, 1, 2].map((pageIndex) =>
+        parseRssItems(mockRssData, {
+          showPlaylist: 'all',
+          pagination: create(PaginationSchema, { pageIndex, pageSize: 2 })
+        }).map(({ guid }) => guid)
+      );
+
+      expect(pages).toEqual([
+        ['foo-1', 'foo-2'],
+        ['foo-3', 'foo-4'],
+        ['foo-5']
+      ]);
     });
 
     test('should return items for a season', () => {

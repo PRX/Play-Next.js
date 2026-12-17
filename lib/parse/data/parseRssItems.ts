@@ -131,7 +131,7 @@ const parseRssItems = (
         (items: IRssItem[]) => {
           const maxPageIndex = Math.ceil(items.length / pageSize) - 1;
           const tracksStartIndex = Math.min(pageIndex, maxPageIndex) * pageSize;
-          const tracksEndIndex = tracksStartIndex + pageSize - 1;
+          const tracksEndIndex = tracksStartIndex + pageSize;
           return items.slice(tracksStartIndex, tracksEndIndex);
         }
       ].reduce((a, f) => f(a), rssItems)
