@@ -313,6 +313,52 @@ describe('lib/parse/data', () => {
       expect(result[4].guid).toBe('GUID:2:2');
     });
 
+    test('should return target episode as first item in serial feed', () => {
+      const config: IEmbedConfig = {
+        showPlaylist: 'all',
+        episodeGuid: 'GUID:2:1'
+      };
+      const result = parseRssItems(
+        {
+          ...mockRssData,
+          itunes: {
+            type: 'serial'
+          },
+          items: [
+            {
+              guid: 'GUID:2:1',
+              enclosure: { url: 'ENCLOSURE:URL' },
+              itunes: {
+                season: '2',
+                episode: '1'
+              }
+            },
+            {
+              guid: 'GUID:1:2',
+              enclosure: { url: 'ENCLOSURE:URL' },
+              itunes: {
+                season: '1',
+                episode: '2'
+              }
+            },
+            {
+              guid: 'GUID:1:1',
+              enclosure: { url: 'ENCLOSURE:URL' },
+              itunes: {
+                season: '1',
+                episode: '1'
+              }
+            }
+          ]
+        },
+        config
+      );
+
+      expect(result[0].guid).toBe('GUID:2:1');
+      expect(result[1].guid).toBe('GUID:1:1');
+      expect(result[2].guid).toBe('GUID:1:2');
+    });
+
     test('should filter out items w/o enclosure', () => {
       const config: IEmbedConfig = { showPlaylist: 'all' };
       const result = parseRssItems(
