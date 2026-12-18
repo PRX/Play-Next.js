@@ -2,8 +2,8 @@
  * Defines listen page data interfaces and types.
  */
 
-import { IListenEpisodeData } from './IListenEpisodeData';
-import { IRssPodcastFollowLink } from './IRssPodcast';
+import type { IListenEpisodeData } from './IListenEpisodeData';
+import type { IRssPodcastFollowLink } from './IRssPodcast';
 
 export interface IListenData {
   /**

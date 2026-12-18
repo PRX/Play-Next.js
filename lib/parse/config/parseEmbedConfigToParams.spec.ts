@@ -1,4 +1,4 @@
-import { IEmbedConfig } from '@interfaces/config';
+import type { IEmbedConfig } from '@interfaces/config';
 import parseEmbedConfigToParams from './parseEmbedConfigToParams';
 
 describe('lib/parse/config', () => {
@@ -60,7 +60,7 @@ describe('lib/parse/config', () => {
     });
 
     test('should ignore unexpected params', () => {
-      /* @ts-ignore */
+      /* @ts-expect-error */
       const result = parseEmbedConfigToParams({ tt: 'TITLE', foo: 'bar' });
 
       /* @ts-ignore */

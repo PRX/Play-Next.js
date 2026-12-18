@@ -25,10 +25,10 @@ import VolumeControls from '@components/Player/VolumeControls';
 import listenStyles from '@components/Listen/Listen.module.scss';
 import { ListenActionTypes } from '@states/listen/Listen.actions';
 import PlaybackSpeedIcon from '@svg/icons/PlaybackSpeed.svg';
-import { IMediaData } from '@interfaces/data';
+import type { IMediaData } from '@interfaces/data';
 import styles from './FooterPlayer.module.scss';
 
-export interface IFooterPlayerProps {}
+export type IFooterPlayerProps = {};
 
 const FooterPlayer = forwardRef<HTMLDivElement, IFooterPlayerProps>(
   (props, ref) => {

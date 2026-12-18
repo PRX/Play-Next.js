@@ -1,12 +1,9 @@
-// eslint-disable-next-line import/no-extraneous-dependencies
 import 'types-wm';
 
 declare global {
   export interface Array<T> {
     findLastIndex(
-      // eslint-disable-next-line no-unused-vars
       predicate: (value: T, index: number, obj: T[]) => unknown,
-      // eslint-disable-next-line no-unused-vars
       thisArg?: any
     ): number;
   }
@@ -74,7 +71,7 @@ declare module '*.svg' {
 
   export const ReactComponent: React.SFC<React.SVGProps<SVGSVGElement>>;
   const src: string;
-  export default src; // eslint-disable-line import/no-default-export
+  export default src;
 }
 
 declare module '*.png';

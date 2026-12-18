@@ -3,8 +3,11 @@
  * Defines reducer for handling audio player state actions.
  */
 
-import { IEmbedState } from '@interfaces/states/embed';
-import { EmbedActionTypes as ActionTypes, EmbedAction } from './Embed.actions';
+import type { IEmbedState } from '@interfaces/states/embed';
+import {
+  EmbedActionTypes as ActionTypes,
+  type EmbedAction
+} from './Embed.actions';
 
 export const embedInitialState: IEmbedState = {
   closedCaptionsShown: false,

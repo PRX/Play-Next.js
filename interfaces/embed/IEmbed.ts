@@ -1,5 +1,5 @@
-import { IEmbedConfig } from '@interfaces/config';
-import { IEmbedData } from '@interfaces/data';
+import type { IEmbedConfig } from '@interfaces/config';
+import type { IEmbedData } from '@interfaces/data';
 
 export interface IEmbedProps {
   config: IEmbedConfig;

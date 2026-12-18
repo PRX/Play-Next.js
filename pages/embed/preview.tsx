@@ -10,7 +10,7 @@ import type { IPreviewPageProps } from '@interfaces/page';
 import { useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Head from 'next/head';
-import Error from 'next/error';
+import ErrorPage from 'next/error';
 import parseEmbedParamsToConfig from '@lib/parse/config/parseEmbedParamsToConfig';
 import fetchRssFeed from '@lib/fetch/rss/fetchRssFeed';
 import parseEmbedData from '@lib/parse/data/parseEmbedData';
@@ -69,7 +69,7 @@ const PreviewPage = ({ config, rssData, error }: IPreviewPageProps) => {
   }, []);
 
   if (error) {
-    return <Error statusCode={error.statusCode} title={error.message} />;
+    return <ErrorPage statusCode={error.statusCode} title={error.message} />;
   }
 
   return (

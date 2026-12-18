@@ -1,4 +1,4 @@
-import { IEmbedConfig } from '@interfaces/config';
+import type { IEmbedConfig } from '@interfaces/config';
 import generateEmbedUrl from './generateEmbedUrl';
 
 describe('lib/generate/string', () => {
@@ -7,7 +7,7 @@ describe('lib/generate/string', () => {
       feedUrl: 'https://show.com/feed.xml',
       showCoverArt: false,
       showPlaylist: 0,
-      /* @ts-ignore */
+      /* @ts-expect-error */
       notAConfigProp: null
     };
 

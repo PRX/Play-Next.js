@@ -1,4 +1,4 @@
-import { IMediaData } from '@interfaces/data';
+import type { IMediaData } from '@interfaces/data';
 import { PlayerActionTypes } from './Player.actions';
 import { playerInitialState, playerStateReducer } from './Player.reducer';
 
@@ -6,7 +6,7 @@ describe('states/player', () => {
   describe('playerStateReducer', () => {
     test('should return current state for unknown actions', () => {
       const result = playerStateReducer(playerInitialState, {
-        /* @ts-ignore */
+        /* @ts-expect-error */
         type: 'UNKNOWN_ACTION'
       });
 

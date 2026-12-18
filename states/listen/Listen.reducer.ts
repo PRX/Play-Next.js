@@ -3,10 +3,10 @@
  * Defines reducer for handling listen page state actions.
  */
 
-import { IListenState } from '@interfaces/states/listen';
+import type { IListenState } from '@interfaces/states/listen';
 import {
   ListenActionTypes as ActionTypes,
-  ListenAction
+  type ListenAction
 } from './Listen.actions';
 
 export const listenInitialState: IListenState = {

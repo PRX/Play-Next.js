@@ -27,7 +27,7 @@ export interface IEpisodeListProps
     React.HTMLAttributes<HTMLDivElement>,
     HTMLDivElement
   > {
-  onEpisodeClick(guid: string): void; // eslint-disable-line no-unused-vars
+  onEpisodeClick(guid: string): void;
 }
 
 const EpisodeList: React.FC<IEpisodeListProps> = ({

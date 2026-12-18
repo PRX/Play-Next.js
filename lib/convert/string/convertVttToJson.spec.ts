@@ -1,4 +1,4 @@
-import { IRssPodcastTranscriptJson } from '@interfaces/data/IRssPodcast';
+import type { IRssPodcastTranscriptJson } from '@interfaces/data/IRssPodcast';
 import convertVttToJson from './convertVttToJson';
 
 describe('lib/convert/string', () => {

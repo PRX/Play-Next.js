@@ -128,7 +128,6 @@ const ClosedCaptions: React.FC<IClosedCaptionsProps> = ({ speakerColors }) => {
   const handleAddTrack = useMemo(
     () => (e: TrackEvent) => {
       updateCurrentCue(e.track);
-      // eslint-disable-next-line no-param-reassign
       e.track.mode = 'showing';
       e.track.addEventListener('cuechange', handleCueChange);
     },

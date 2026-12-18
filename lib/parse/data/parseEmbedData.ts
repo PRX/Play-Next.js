@@ -81,7 +81,7 @@ const parseEmbedData = (config: IEmbedConfig, rssData?: IRss): IEmbedData => {
           // Disable audio for video embeds.
           hasAudioSourceAt: false
         })
-      } as IMediaData)
+      }) as IMediaData
   );
   const initialMediaIndex =
     mediaItems &&

@@ -21,7 +21,7 @@ import Head from 'next/head';
 import clsx from 'clsx';
 import Button from '@components/Button';
 import IconButton from '@components/IconButton';
-import Modal, { IModalProps } from '@components/Modal/Modal';
+import Modal, { type IModalProps } from '@components/Modal/Modal';
 import PrxImage from '@components/PrxImage';
 import PlayerContext from '@contexts/PlayerContext';
 import MonetizationIcon from '@svg/icons/MonetizationOn.svg';
@@ -242,7 +242,7 @@ const MebMonetized: React.FC<IMebMonetizedProps> = ({
               <div ref={pipStream} className={styles.stream}>
                 {[...Array(8)].map((v, index) => (
                   <StreamPip
-                    // eslint-disable-next-line react/no-array-index-key
+                    // biome-ignore lint/suspicious/noArrayIndexKey: Items have no stable identity; order is static.
                     key={index}
                   />
                 ))}

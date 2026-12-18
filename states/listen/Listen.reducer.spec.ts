@@ -5,7 +5,7 @@ describe('states/listen', () => {
   describe('listenStateReducer', () => {
     test('should return current state for unknown actions', () => {
       const result = listenStateReducer(listenInitialState, {
-        /* @ts-ignore */
+        /* @ts-expect-error */
         type: 'UNKNOWN_ACTION'
       });
 

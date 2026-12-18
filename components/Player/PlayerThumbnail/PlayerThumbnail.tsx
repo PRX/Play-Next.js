@@ -8,7 +8,7 @@ import type { IMediaData } from '@interfaces/data';
 import { useCallback, useContext, useEffect, useRef, useState } from 'react';
 import clsx from 'clsx';
 import PlayerContext from '@contexts/PlayerContext';
-import PrxImage, { IPrxImageProps } from '@components/PrxImage';
+import PrxImage, { type IPrxImageProps } from '@components/PrxImage';
 import styles from './PlayerThumbnail.module.scss';
 
 export interface IPlayerThumbnailProps extends Partial<IPrxImageProps> {

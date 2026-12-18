@@ -13,7 +13,6 @@ import parseMediaData from './parseMediaData';
 const parseRssItems = (
   rssData: IRss,
   config: IEmbedConfig,
-  // eslint-disable-next-line no-unused-vars
   itemParser?: (rd: IRssItem) => IMediaData
 ) => {
   if (!rssData || !rssData.items?.length) return undefined;
@@ -51,7 +50,7 @@ const parseRssItems = (
               .map((c) => c.trim())
               .reduce((a, c) => (a.indexOf(c) === -1 ? [...a, c] : a), [])
           })
-        } as IRssItem)
+        }) as IRssItem
     );
 
   const episode =
@@ -159,7 +158,7 @@ const parseRssItems = (
         ...(imageUrl && { imageUrl }),
         // Parse item into audio data, using passed parser if provided.
         ...itemParserFunc(item)
-      } as ReturnType<typeof itemParserFunc>)
+      }) as ReturnType<typeof itemParserFunc>
   );
 };
 

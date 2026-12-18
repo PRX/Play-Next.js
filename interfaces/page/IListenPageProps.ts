@@ -1,6 +1,6 @@
-import { IListenConfig } from '@interfaces/config';
-import { IListenData } from '@interfaces/data';
-import { IPageProps } from './IPageProps';
+import type { IListenConfig } from '@interfaces/config';
+import type { IListenData } from '@interfaces/data';
+import type { IPageProps } from './IPageProps';
 
 export interface IListenPageProps extends IPageProps {
   config: IListenConfig;

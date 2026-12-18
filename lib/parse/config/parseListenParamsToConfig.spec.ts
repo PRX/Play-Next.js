@@ -1,4 +1,4 @@
-import { IEmbedParams } from '@interfaces/config';
+import type { IEmbedParams } from '@interfaces/config';
 import parseListenParamsToConfig from './parseListenParamsToConfig';
 
 describe('lib/parse/config', () => {
@@ -69,7 +69,7 @@ describe('lib/parse/config', () => {
       /* @ts-ignore */
       const result = parseListenParamsToConfig({ foo: 'bar' });
 
-      /* @ts-ignore */
+      /* @ts-expect-error */
       expect(result.foo).toBeUndefined();
     });
   });

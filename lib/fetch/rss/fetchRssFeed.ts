@@ -16,9 +16,9 @@ type CustomItem = {
 const parser: Parser<CustomFeed, CustomItem> = new Parser({
   customFields: {
     feed: [
-      // @ts-ignore
+      // @ts-expect-error
       'podcast:follow',
-      // @ts-ignore
+      // @ts-expect-error
       ['podcast:value', 'podcast:value', { keepArray: true }],
       'itunes:type'
     ],
@@ -77,7 +77,6 @@ const fetchRssFeed = async (feedUrl: string): Promise<IRss> => {
         result.podcast.follow.data = followData;
       } catch (error) {
         // There was a problem fetching follow data. This should not block page rendering. Log as a warning.
-        // eslint-disable-next-line no-console
         console.warn(error, 'podcast:follow');
       }
     }

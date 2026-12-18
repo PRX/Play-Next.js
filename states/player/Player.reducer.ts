@@ -3,10 +3,10 @@
  * Defines reducer for handling player state actions.
  */
 
-import { IPlayerState } from '@interfaces/states/player';
+import type { IPlayerState } from '@interfaces/states/player';
 import {
   PlayerActionTypes as ActionTypes,
-  IPlayerAction
+  type IPlayerAction
 } from './Player.actions';
 
 export const playerInitialState: IPlayerState = {

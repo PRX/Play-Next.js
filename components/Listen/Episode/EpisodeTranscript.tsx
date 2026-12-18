@@ -12,7 +12,7 @@ import type {
 import {
   createContext,
   forwardRef,
-  KeyboardEventHandler,
+  type KeyboardEventHandler,
   useCallback,
   useContext,
   useEffect,
@@ -47,9 +47,7 @@ type SegmentProps = {
 };
 
 type TranscriptContextProps = {
-  // eslint-disable-next-line no-unused-vars
   setScrollTarget?(elm: HTMLElement): void;
-  // eslint-disable-next-line no-unused-vars
   scrollToCurrentBlock?(smooth?: boolean): void;
 };
 

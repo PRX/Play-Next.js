@@ -4,7 +4,7 @@
  */
 
 import type { IListenEpisodeData } from '@interfaces/data';
-import { CSSProperties, useCallback, useContext, useMemo } from 'react';
+import { type CSSProperties, useCallback, useContext, useMemo } from 'react';
 import clsx from 'clsx';
 import { filesize } from 'filesize';
 import IconButton from '@components/IconButton';
@@ -25,7 +25,7 @@ import styles from './EpisodeCard.module.scss';
 export interface IEpisodeCardProps {
   index: number;
   episode: IListenEpisodeData;
-  onEpisodeClick(guid: string): void; // eslint-disable-line no-unused-vars
+  onEpisodeClick(guid: string): void;
 }
 
 const EpisodeCard = ({ index, episode, onEpisodeClick }: IEpisodeCardProps) => {

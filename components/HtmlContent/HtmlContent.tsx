@@ -13,9 +13,9 @@ import scriptRemove from './transforms/scriptRemove';
 export interface IHtmlContentProps {
   html: string;
   transforms?: ((
-    N: DOMNode, // eslint-disable-line no-unused-vars
-    F: HTMLReactParserOptions['replace'], // eslint-disable-line no-unused-vars
-    I: number // eslint-disable-line no-unused-vars
+    N: DOMNode,
+    F: HTMLReactParserOptions['replace'],
+    I: number
   ) => ReactElement | void | null)[];
 }
 

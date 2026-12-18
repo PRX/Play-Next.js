@@ -522,7 +522,7 @@ const Player: React.FC<IPlayerProps> = ({
   return (
     <PlayerContext.Provider value={playerContextValue}>
       {useAudioElement && (
-        /* eslint-disable-next-line jsx-a11y/media-has-caption */
+        /* biome-ignore lint/a11y/useMediaCaption: Captions are rendered by the player UI, not a track element. */
         <audio preload={playing ? 'auto' : 'none'} ref={el} key={guid}>
           <source src={previewUrl || audioSource.url} type={audioSource.type} />
           {transcript && (

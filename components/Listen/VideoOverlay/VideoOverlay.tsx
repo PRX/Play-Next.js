@@ -21,7 +21,7 @@ import PipIcon from '@svg/icons/Pip.svg';
 import PipExitIcon from '@svg/icons/PipExit.svg';
 import styles from './VideoOverlay.module.scss';
 
-export interface IVideoOverlayProps {}
+export type IVideoOverlayProps = {};
 
 const VideoOverlay = forwardRef<HTMLDivElement, IVideoOverlayProps>(
   (_props, ref) => {

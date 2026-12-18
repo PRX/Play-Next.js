@@ -11,9 +11,9 @@ test:
         - yarn test --json --outputFile=.jest/jestReport.json
   artifacts:
     baseDirectory: .jest
-    configFilePath: 'jestReport.json'
+    configFilePath: "jestReport.json"
     files:
-      - '**/*'
+      - "**/*"
 frontend:
   phases:
     preBuild:
@@ -27,8 +27,8 @@ frontend:
   artifacts:
     baseDirectory: .next
     files:
-      - '**/*'
+      - "**/*"
   cache:
     paths:
-      - 'node_modules/**/*'
-      - '.next/cache/**/*'
+      - "node_modules/**/*"
+      - ".next/cache/**/*"

@@ -1,6 +1,6 @@
 import { create } from '@bufbuild/protobuf';
-import { IRss, IRssItem } from '@interfaces/data';
-import { IEmbedConfig } from '@interfaces/config';
+import type { IRss, IRssItem } from '@interfaces/data';
+import type { IEmbedConfig } from '@interfaces/config';
 import { PaginationSchema } from '@interfaces/buf/pagination_pb';
 import parseRssItems from './parseRssItems';
 

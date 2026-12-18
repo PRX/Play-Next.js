@@ -6,7 +6,7 @@
 import type React from 'react';
 import type { IMediaData } from '@interfaces/data/IMediaData';
 import {
-  CSSProperties,
+  type CSSProperties,
   useCallback,
   useContext,
   useEffect,

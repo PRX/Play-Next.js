@@ -4,7 +4,7 @@
  */
 
 import type React from 'react';
-import { FormEvent, useContext } from 'react';
+import { type FormEvent, useContext } from 'react';
 import clsx from 'clsx';
 import PlayerContext from '@contexts/PlayerContext';
 import IconButton from '@components/IconButton';

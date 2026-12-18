@@ -4,10 +4,7 @@
  */
 
 export type ListenView =
-  | 'podcast'
-  | 'podcast-init'
-  | 'episode'
-  | 'episode-init';
+  'podcast' | 'podcast-init' | 'episode' | 'episode-init';
 
 export type ListenVideoView = 'default' | 'pip';
 

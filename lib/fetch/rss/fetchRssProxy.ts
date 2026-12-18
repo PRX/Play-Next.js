@@ -1,4 +1,4 @@
-import { IRss } from '@interfaces/data';
+import type { IRss } from '@interfaces/data';
 import RssProxyError from './RssProxyError';
 
 const fetchRssProxy = async (feedUrl: string) => {
