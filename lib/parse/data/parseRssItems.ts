@@ -75,27 +75,6 @@ const parseRssItems = (
                 const categories = i.categories?.map((c) => c.toLowerCase());
                 return categories?.indexOf(category) > -1;
               }),
-        // Prepend target episode if it was filtered out.
-        (items: IRssItem[]) => {
-          // No target episode, so just return items as they are.
-          if (!episode) return items;
-          // Get the index of the episode in the filtered items.
-          const episodeIndex = items.findIndex(
-            (item) => item.guid === episode.guid
-          );
-
-          if (episodeIndex > -1) {
-            // episode is in items.
-            // Make episode to first item.
-            return [
-              episode,
-              ...items.filter((item) => item.guid !== episode.guid)
-            ];
-          }
-
-          // episode was filtered out. Prepend it to items.
-          return [episode, ...items];
-        },
         // Sort Serial feed items.
         (items: IRssItem[]) =>
           rssItunesType === 'serial'
@@ -120,6 +99,28 @@ const parseRssItems = (
                 return parseInt(aSeason, 10) - parseInt(bSeason, 10);
               })
             : items,
+        // Prepend target episode if it was filtered out.
+        // Must run after sorting so the target stays first.
+        (items: IRssItem[]) => {
+          // No target episode, so just return items as they are.
+          if (!episode) return items;
+          // Get the index of the episode in the filtered items.
+          const episodeIndex = items.findIndex(
+            (item) => item.guid === episode.guid
+          );
+
+          if (episodeIndex > -1) {
+            // episode is in items.
+            // Make episode to first item.
+            return [
+              episode,
+              ...items.filter((item) => item.guid !== episode.guid)
+            ];
+          }
+
+          // episode was filtered out. Prepend it to items.
+          return [episode, ...items];
+        },
         // Cap number of items to configured length.
         (items: IRssItem[]) =>
           showPlaylist === 'all' ? items : items.slice(0, showPlaylist),
@@ -130,7 +131,7 @@ const parseRssItems = (
         (items: IRssItem[]) => {
           const maxPageIndex = Math.ceil(items.length / pageSize) - 1;
           const tracksStartIndex = Math.min(pageIndex, maxPageIndex) * pageSize;
-          const tracksEndIndex = tracksStartIndex + pageSize - 1;
+          const tracksEndIndex = tracksStartIndex + pageSize;
           return items.slice(tracksStartIndex, tracksEndIndex);
         }
       ].reduce((a, f) => f(a), rssItems)

@@ -1,5 +1,7 @@
+import { create } from '@bufbuild/protobuf';
 import type { IRss, IRssItem } from '@interfaces/data';
 import type { IEmbedConfig } from '@interfaces/config';
+import { PaginationSchema } from '@interfaces/buf/pagination_pb';
 import parseRssItems from './parseRssItems';
 
 describe('lib/parse/data', () => {
@@ -190,6 +192,21 @@ describe('lib/parse/data', () => {
       expect(result[1].guid).toBe('foo-2');
     });
 
+    test('should return full pages of page size', () => {
+      const pages = [0, 1, 2].map((pageIndex) =>
+        parseRssItems(mockRssData, {
+          showPlaylist: 'all',
+          pagination: create(PaginationSchema, { pageIndex, pageSize: 2 })
+        }).map(({ guid }) => guid)
+      );
+
+      expect(pages).toEqual([
+        ['foo-1', 'foo-2'],
+        ['foo-3', 'foo-4'],
+        ['foo-5']
+      ]);
+    });
+
     test('should return items for a season', () => {
       const config: IEmbedConfig = { showPlaylist: 'all', playlistSeason: 2 };
       const result = parseRssItems(mockRssData, config);
@@ -311,6 +328,52 @@ describe('lib/parse/data', () => {
       expect(result[2].guid).toBe('GUID:1:3');
       expect(result[3].guid).toBe('GUID:2:1');
       expect(result[4].guid).toBe('GUID:2:2');
+    });
+
+    test('should return target episode as first item in serial feed', () => {
+      const config: IEmbedConfig = {
+        showPlaylist: 'all',
+        episodeGuid: 'GUID:2:1'
+      };
+      const result = parseRssItems(
+        {
+          ...mockRssData,
+          itunes: {
+            type: 'serial'
+          },
+          items: [
+            {
+              guid: 'GUID:2:1',
+              enclosure: { url: 'ENCLOSURE:URL' },
+              itunes: {
+                season: '2',
+                episode: '1'
+              }
+            },
+            {
+              guid: 'GUID:1:2',
+              enclosure: { url: 'ENCLOSURE:URL' },
+              itunes: {
+                season: '1',
+                episode: '2'
+              }
+            },
+            {
+              guid: 'GUID:1:1',
+              enclosure: { url: 'ENCLOSURE:URL' },
+              itunes: {
+                season: '1',
+                episode: '1'
+              }
+            }
+          ]
+        },
+        config
+      );
+
+      expect(result[0].guid).toBe('GUID:2:1');
+      expect(result[1].guid).toBe('GUID:1:1');
+      expect(result[2].guid).toBe('GUID:1:2');
     });
 
     test('should filter out items w/o enclosure', () => {
