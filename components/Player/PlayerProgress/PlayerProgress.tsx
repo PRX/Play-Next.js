@@ -37,7 +37,7 @@ const PlayerProgress: React.FC<IPlayerProgressProps> = ({
   className,
   ...props
 }) => {
-  const trackRef = useRef<HTMLDivElement>();
+  const trackRef = useRef<HTMLDivElement>(undefined);
   const [state, dispatch] = useReducer(
     playerProgressStateReducer,
     playerProgressInitialState

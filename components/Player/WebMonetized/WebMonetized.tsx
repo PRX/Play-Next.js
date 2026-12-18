@@ -34,7 +34,7 @@ export interface IMebMonetizedProps extends IModalProps {
 }
 
 const StreamPip: React.FC<React.HTMLProps<SVGElement>> = ({ className }) => {
-  const ref = useRef<HTMLSpanElement>();
+  const ref = useRef<HTMLSpanElement>(undefined);
 
   const handleAnimationEnd = (e: AnimationEvent) => {
     const pipIconSelector = `.${styles.pipIcon}`;
@@ -81,8 +81,8 @@ const MebMonetized: React.FC<IMebMonetizedProps> = ({
   className
 }) => {
   const hasDocument = typeof document !== 'undefined';
-  const buttonRef = useRef<HTMLButtonElement>();
-  const pipStream = useRef<HTMLDivElement>();
+  const buttonRef = useRef<HTMLButtonElement>(undefined);
+  const pipStream = useRef<HTMLDivElement>(undefined);
   const { state, imageUrl } = useContext(PlayerContext);
   const { playing } = state;
   const [monetizationState, setMonetizationState] =

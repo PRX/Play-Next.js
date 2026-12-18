@@ -13,8 +13,8 @@ export interface IMarqueeProps extends React.PropsWithChildren<{}> {}
 const Marquee: React.FC<IMarqueeProps> = ({ children }) => {
   const [marqueeOffset, setMarqueeOffset] = useState(0);
   const [marqueeSpeed, setMarqueeSpeed] = useState(0);
-  const contentRef = useRef<HTMLDivElement>();
-  const rootRef = useRef<HTMLDivElement>();
+  const contentRef = useRef<HTMLDivElement>(undefined);
+  const rootRef = useRef<HTMLDivElement>(undefined);
   const timeoutRef = useRef(null);
 
   const updateMarqueeOffset = useCallback(() => {

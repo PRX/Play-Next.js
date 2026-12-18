@@ -24,8 +24,8 @@ function calculateProgress(
 }
 
 function Slider({ className, defaultValue, ...rest }: SliderProps) {
-  const rootRef = useRef<HTMLDivElement>();
-  const inputRef = useRef<HTMLInputElement>();
+  const rootRef = useRef<HTMLDivElement>(undefined);
+  const inputRef = useRef<HTMLInputElement>(undefined);
   const { min, max } = rest;
   const currentValue = parseFloat(
     Array.isArray(defaultValue) ? defaultValue[0] : defaultValue

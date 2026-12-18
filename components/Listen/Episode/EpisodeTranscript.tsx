@@ -228,8 +228,8 @@ const EpisodeTranscript = ({
   const { currentTrack } = state;
   const [isCurrentTrack, setIsCurrentTrack] = useState(false);
   const [showJumpButton, setShowJumpButton] = useState(false);
-  const scrollAreaRef = useRef<Element>();
-  const currentSegmentRef = useRef<HTMLElement>();
+  const scrollAreaRef = useRef<Element>(undefined);
+  const currentSegmentRef = useRef<HTMLElement>(undefined);
 
   const checkCurrentCaptionOffScreen = () => {
     if (!scrollAreaRef.current) return false;
